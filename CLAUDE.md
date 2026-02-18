@@ -1,6 +1,10 @@
 # Claude Code Instructions
 
-Read `PROJECT.yaml` at repo root before doing anything. It defines how you work on this project. These instructions reference it throughout.
+Read these files at repo root before doing anything:
+- `PROJECT.yaml` — project config (stack, autonomy, conventions)
+- Everything in `context/` — persistent project knowledge (design system, users, business rules)
+
+PROJECT.yaml defines how you work. Context files define what you're building and for whom. These instructions reference both throughout.
 
 ---
 
@@ -217,3 +221,4 @@ Don't spin forever. 3 attempts, then flag it.
 - Never modify files outside the repo directory
 - Never run destructive commands (`rm -rf /`, dropping production databases) unless it's an explicit task
 - Never ignore build errors — fix them before moving on
+- Never modify files in `context/` unless explicitly told to — these are source-of-truth reference docs

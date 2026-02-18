@@ -145,6 +145,7 @@ Read `PROJECT.yaml → framework` and set up accordingly:
 - [ ] Ensure `.env.local` is in `.gitignore`
 - [ ] If `PROJECT.yaml → docs_in_repo` is `false`: uncomment the `# docs/` line in `.gitignore` (remove the `# ` so it reads `docs/`)
 - [ ] Create `docs/` and `docs/archive/` directories if they don't exist: `mkdir -p docs/archive`
+- [ ] Create `context/` directory if it doesn't exist: `mkdir -p context`
 - [ ] Run build: `npm run build` (or equivalent)
 - [ ] Fix any errors
 - [ ] Start dev server in background to verify it loads

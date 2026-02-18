@@ -207,6 +207,7 @@ Same as before — check localhost, check git log, merge when happy.
 | `.gitignore` | Git ignore rules | Template + PROJECT.yaml extras |
 | `.env.example` | Documents required env vars | Claude Code during setup |
 | `README.md` | Project readme (you're reading the template's) | Claude Code during setup |
+| `context/*.md` | Persistent project knowledge (design, roles, rules) | Claude Browser during planning |
 
 ### Directories
 
@@ -214,6 +215,7 @@ Same as before — check localhost, check git log, merge when happy.
 |-----------|-------------|-------------|
 | `docs/` | Sprint docs, milestone docs | Yes (local only) |
 | `docs/archive/` | Completed sprint docs | Yes (local only) |
+| `context/` | Design system, user roles, business rules | No (ships with repo) |
 | `tests/` | Test files | No |
 | `.claude/` | Claude Code settings | No |
 
