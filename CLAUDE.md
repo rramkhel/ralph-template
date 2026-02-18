@@ -115,10 +115,19 @@ Sprint: 3.2 (if applicable)
 Check `PROJECT.yaml → dev_server`.
 
 If `true` and `keep_running: true`:
-- Start the dev server in the background when you begin working
-- Command and port are in PROJECT.yaml
+- Before starting, check if the port is already in use:
+  ```bash
+  lsof -ti:<PORT>
+  ```
+  If something is using the port, DO NOT start the server. Instead, report:
+  "Port <PORT> is already in use by PID <pid>. Cannot start dev server. Either stop the other process or update dev_server_port in PROJECT.yaml."
+- If the port is free, start the dev server in the background:
+  ```bash
+  <dev_server_command> &
+  ```
+- Command and port come from PROJECT.yaml
 - Keep it running so Rachel can check localhost while you work
-- If the server crashes, restart it
+- If the server crashes, check the port is free, then restart it
 - Don't kill it between tasks
 
 ---

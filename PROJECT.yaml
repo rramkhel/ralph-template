@@ -84,7 +84,12 @@ commit_granularity: logical        # per-phase | per-task | logical
 
 dev_server: true                   # true | false
 dev_server_command: "npm run dev"  # Command to start it
-dev_server_port: 3000              # Port number
+dev_server_port: 3000              # Pick a unique port per project. Registry:
+                                   #   3000 = rent-vibe-stack-sync
+                                   #   3001 = demo-vault
+                                   #   3002 = (next project)
+                                   #   3003 = (next project)
+                                   # Update this list as you add projects.
 keep_running: true                 # Keep server alive between tasks
 
 # --- Code Conventions ---
