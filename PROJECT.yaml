@@ -1,0 +1,133 @@
+# ============================================================
+# PROJECT.yaml — Project Configuration
+# ============================================================
+#
+# This file tells Claude Code and Ralph Wiggum how to behave
+# on this specific project. CLAUDE.md reads this and adapts.
+#
+# During planning, Claude Browser fills this in for you.
+# You should rarely need to edit this directly.
+#
+# ============================================================
+
+# --- Project Identity ---
+
+project: my-project               # Repo name. Used for GitHub, Vercel, etc.
+description: ""                    # One-line summary of what this project is.
+owner: rachel                      # Who owns this. Always rachel for now.
+
+# --- Autonomy Mode ---
+#
+# full:       Claude Code has the keys to the kingdom. It can:
+#             - Create/manage env vars via Vercel CLI, Supabase CLI
+#             - Create third-party projects (supabase init, etc.)
+#             - Push to dev branch without asking
+#             - Install packages, run CLIs, manage .env.local
+#
+# restricted: Claude Code works in a sandbox. It can:
+#             - Write code, run builds, run tests
+#             - Create files, install npm packages
+#             - It CANNOT touch env vars, external services, or push
+#             - Flags anything external as BLOCKED for you to handle
+
+autonomy: full                     # full | restricted
+
+# --- Stack ---
+#
+# These determine what gets installed during initialization
+# and what conventions CLAUDE.md enforces.
+
+framework: nextjs                  # nextjs | vite-react | static-html | astro | other
+language: typescript               # typescript | javascript
+styling: tailwind                  # tailwind | css-modules | vanilla-css
+hosting: vercel                    # vercel | github-pages | none
+backend: none                      # supabase | none | other
+auth: none                         # clerk | supabase-auth | none | other
+
+# --- Hosting Details ---
+#
+# Only fill in what applies. Blank = use defaults.
+
+vercel:
+  team: ""                         # Vercel team slug. Blank = personal account.
+  project: ""                      # Vercel project name. Blank = same as project name.
+
+supabase:
+  project: ""                      # Supabase project name. Blank = same as project name.
+  region: "us-east-1"              # Supabase region.
+
+# --- Git & Branching ---
+#
+# dev-then-main: All work happens on a dev branch. Claude Code
+#   pushes to dev freely. You merge to main when ready for production.
+#   Vercel gives you preview deploys on dev automatically.
+#
+# main-only: Work directly on main. For simple projects where
+#   you don't need a staging environment.
+
+branching: dev-then-main           # dev-then-main | main-only
+
+# How granular should commits be?
+#
+# per-phase:  One commit per phase in PLAN.md. Fewer commits, bigger chunks.
+# per-task:   One commit per checkbox task. Very granular rollbacks.
+# logical:    Claude Code decides what makes a clean, revertable unit.
+#             This is usually the best option.
+
+commit_granularity: logical        # per-phase | per-task | logical
+
+# --- Dev Server ---
+#
+# If true, Claude Code starts the dev server at the beginning
+# of a session and keeps it running so you can check localhost
+# while it works.
+
+dev_server: true                   # true | false
+dev_server_command: "npm run dev"  # Command to start it
+dev_server_port: 3000              # Port number
+keep_running: true                 # Keep server alive between tasks
+
+# --- Code Conventions ---
+#
+# Claude Code enforces these regardless of framework.
+
+max_file_lines: 300                # Split files that exceed this
+component_naming: PascalCase       # React component names (e.g., HubCard.tsx)
+file_naming: kebab-case            # General files (e.g., access-config.ts)
+folder_naming: kebab-case          # Folders (e.g., hub-page/)
+
+# --- Testing ---
+#
+# test_folder: Whether to maintain a tests/ directory.
+# test_structure:
+#   by-sprint:  tests/sprint-3.1/, tests/sprint-3.2/ (matches your sprint docs)
+#   by-feature: tests/auth/, tests/hub/ (grouped by what they test)
+#   flat:       tests/*.test.ts (everything in one folder)
+
+test_folder: true                  # true | false
+test_structure: by-sprint          # by-sprint | by-feature | flat
+
+# --- Repo Hygiene ---
+#
+# docs_in_repo: If false, docs/ is gitignored. Sprint docs and
+#   planning files stay local — they inform Claude Code's work
+#   but don't ship to GitHub.
+
+docs_in_repo: false                # true | false
+
+gitignore_extras:                  # Additional .gitignore entries
+  - docs/
+  - "*.log"
+
+# --- Ralph Wiggum Defaults ---
+#
+# These are used when launching Ralph for this project.
+# The ralph-loop command in HOWTO.md uses these values.
+
+ralph:
+  max_iterations: 30               # Safety cap on loop cycles
+  completion_promise: "COMPLETE"   # Ralph outputs this when all tasks done
+  blocked_promise: "BLOCKED"       # Ralph outputs this when stuck
+  verify_build: true               # Run build check after every task
+  build_command: "npm run build"   # Build verification command
+  type_check: "npx tsc --noEmit"  # Type check command. Blank to skip.
